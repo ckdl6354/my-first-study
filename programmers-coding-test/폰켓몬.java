@@ -27,3 +27,14 @@ class Solution {
         return set.size();
     }
 }
+
+import java.util.*;
+class Solution {
+    public int solution(int[] books, int k) {
+        HashSet<Integer> list = new HashSet<>();
+        for(int i=0;i<books.length;i++){
+            list.add(books[i]);
+        }
+        return Math.min(list.size(),k);
+    }
+}
