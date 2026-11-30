@@ -16,9 +16,9 @@ import java.util.*;
 class Solution {
     public int solution(int[] nums) {
         int maxCount = nums.length / 2;
-        Set<Integer> set = new HashSet<>();
+        HashSet<Integer> set = new HashSet<>();
 
-        for (int num : nums) {
+        for (int num : nums) { 
             set.add(num);
             if (set.size() == maxCount) {
                 return maxCount;
@@ -38,3 +38,16 @@ class Solution {
         return Math.min(list.size(),k);
     }
 }
+// ============문제 반복 풀기 ========
+import java.util.*;
+class Solution {
+    public int solution(int[] snacks, int m) {
+        HashSet<Integer> list = new HashSet<>();
+        for(int i=0;i<snacks.length;i++){
+            list.add(snacks[i]);
+        }
+        return Math.min(list.size(),m);
+    }
+}
+
+
