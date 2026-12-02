@@ -16,3 +16,24 @@ class Solution {
         return true;
     }
 }
+
+//같은문제 다른풀이
+
+import java.util.*;
+class Solution {
+    public boolean solution(String[] banned_words, String[] chat_words) {
+        HashSet<String> list = new HashSet<>();
+        for (int i = 0; i < banned_words.length; i++) {
+            list.add(banned_words[i]);
+        }
+        for (String str : chat_words) {
+            for (int j = 1; j <= str.length(); j++) { //1글자부터 전체길이까지 자르기
+                if (list.contains(str.substring(0, j))) { // 자른 앞부분이 금지어 목록에있으면 false
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+}
