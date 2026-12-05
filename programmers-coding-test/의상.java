@@ -15,3 +15,25 @@ class Solution {
         // 모든 종류의 의상을 하나도 입지 않은 경우 1가지 빼서 cnt 반환
     }
 }
+// 같은 풀이 다른 문제
+import java.util.*;
+class Solution {
+    public int solution(String[][] ingredients) {
+        HashMap<String,Integer> list = new HashMap<>();
+        int cnt = 1;
+        for(int i=0;i<ingredients.length;i++){
+            list.put(ingredients[i][1],list.getOrDefault(ingredients[i][1],0)+1);
+    }
+        for(String str : list.keySet()){
+            cnt *= list.get(str)+1;
+        }
+        return cnt -1;
+    }
+}
+//     for (String[] item : ingredients) { //향상된 for문으로 사용할수있다.
+//     list.put(item[1], list.getOrDefault(item[1], 0) + 1);
+//}
+
+//    for (int count : list.values()) { keySet()대신 values를 사용하면 list.get(str)을 생략
+//    cnt *= (count + 1);
+//}
