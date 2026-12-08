@@ -12,3 +12,21 @@ class Solution {
         return true; // 길이 조건과 숫자 조건을 모두 통과하면 true
     }
 }
+//같은문제 추가풀이
+class Solution {
+    public boolean solution(String pwd) {
+        if (pwd.length() < 8 || pwd.length() > 12) {  //pwd의 길이가 8미만 이거나 12초과 이면 false
+            return false;
+        }
+        boolean hasDigit = false;
+        for (char str : pwd.toCharArray()) { 
+            if (!Character.isDigit(str) && !Character.isLetter(str)) { // str이 숫자가 아니고 영문자도 아니면 false
+                return false;
+            }
+            if (Character.isDigit(str)) { // str이 숫자면 hasDigit을 true변환
+                hasDigit = true;
+            }
+        } 
+        return hasDigit;
+    }
+}
