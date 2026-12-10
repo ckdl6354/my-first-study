@@ -18,3 +18,22 @@ class Solution {
         return answer;
     }
 }
+// 문제 다시풀어보기
+class Solution {
+    public int solution(int num) {
+        int answer = 0;
+        long n = num;        
+        while (n > 10) {  
+            if (answer == 300) {
+                return -1;
+            }
+            if (n % 3 == 0) {
+                n /= 3;
+            } else {
+                n = n * 5 + 1;
+            }
+            answer++;
+        }
+        return answer;
+    }
+}
