@@ -12,7 +12,7 @@ class Solution {
         return odd;
     }
 }
-//3의 배수 문제로 다른 풀이 
+// 응용 문제: n 이하의 3의 배수 오름차순 반환
 class Solution {
     public int[] solution(int n) {
         int[] num = new int[n / 3];
