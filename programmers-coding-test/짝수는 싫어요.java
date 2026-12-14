@@ -12,3 +12,14 @@ class Solution {
         return odd;
     }
 }
+//3의 배수 문제로 다른 풀이 
+class Solution {
+    public int[] solution(int n) {
+        int[] num = new int[n / 3];
+        int index = 0;
+        for (int i = 3; i <= n; i += 3) {
+            num[index++] = i; // num[index]에 i를 먼저 넣은 뒤, index를 1 증가시킴
+        }
+        return num;
+    }
+}
