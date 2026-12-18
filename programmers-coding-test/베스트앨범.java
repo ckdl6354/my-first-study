@@ -1,9 +1,8 @@
 // 문제 출처: https://school.programmers.co.kr/learn/courses/30/lessons/42579?language=java
-import java.util.*; // Map, HashMap, List, ArrayList 등 유틸리티 클래스 임포트
-
+import java.util.*; 
 class Solution {
     public int[] solution(String[] genres, int[] plays) {
-        int[] answer = {}; // 최종 정답(노래 고유 번호 배열)을 담을 변수 선언
+        int[] answer = {}; 
 
         // 1. 장르별 총 재생 횟수 및 장르별 노래(인덱스) 목록 저장
         Map<String, Integer> genreTotal = new HashMap<>(); // Key: 장르명, Value: 해당 장르의 총 재생 횟수
@@ -57,5 +56,62 @@ class Solution {
         }
 
         return answer; // 완성된 베스트 앨범 수록곡 배열 반환
+    }
+}
+// =======================================다른방식=========================================================
+import java.util.*;
+class Solution {
+    static class Song implements Comparable<Song> {
+        int id;   
+        int play; 
+        Song(int id, int play) {
+            this.id = id;
+            this.play = play;
+        }
+
+        @Override
+        public int compareTo(Song other) {
+            if (this.play == other.play) {
+                return this.id - other.id; // 재생 수 같으면 번호 작은 순
+            }
+            return other.play - this.play; // 재생 수 많은 순
+        }
+    }
+
+    public int[] solution(String[] genres, int[] plays) {
+        Map<String, Integer> genreTotal = new HashMap<>();       // 장르별 총 재생 수
+        Map<String, List<Song>> genreSongs = new HashMap<>();    // 장르별 노래 목록
+
+        // 2. 데이터 담기
+        for (int i = 0; i < genres.length; i++) {
+            String g = genres[i];
+            int p = plays[i];
+
+            genreTotal.put(g, genreTotal.getOrDefault(g, 0) + p);
+            
+            if (!genreSongs.containsKey(g)) {
+                genreSongs.put(g, new ArrayList<>());
+            }
+            genreSongs.get(g).add(new Song(i, p));
+        }
+
+        // 3. 총 재생 수가 많은 장르 순으로 정렬
+        List<String> sortedGenres = new ArrayList<>(genreTotal.keySet());
+        sortedGenres.sort((g1, g2) -> genreTotal.get(g2) - genreTotal.get(g1));
+
+        // 4. 장르별로 최대 2곡씩 뽑기
+        List<Integer> answer = new ArrayList<>();
+        for (String g : sortedGenres) {
+            List<Song> songs = genreSongs.get(g);
+            Collections.sort(songs); // Song 클래스에 적어둔 기준대로 자동 정렬!
+
+            answer.add(songs.get(0).id); // 첫 번째 곡 추가
+            if (songs.size() >= 2) {
+                answer.add(songs.get(1).id); // 두 번째 곡이 있으면 추가
+            }
+        }
+
+        // 5. 리스트를 int[] 배열로 한 번에 변환
+        return answer.stream().mapToInt(i -> i).toArray();
     }
 }
