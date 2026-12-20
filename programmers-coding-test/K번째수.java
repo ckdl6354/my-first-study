@@ -23,7 +23,6 @@ class Solution {
     }
 }
 // ====================== 같은 방식의 문제 추가풀이 ========================
-import java.util.*;
 class Solution {
     public int[] solution(int[] numbers, int[][] queries) {
         int[] answer = new int[queries.length];
