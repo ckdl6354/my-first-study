@@ -22,3 +22,21 @@ class Solution {
         return answer;
     }
 }
+// ====================== 같은 방식의 문제 추가풀이 ========================
+import java.util.*;
+class Solution {
+    public int[] solution(int[] numbers, int[][] queries) {
+        int[] answer = new int[queries.length];
+        for(int i=0;i<queries.length;i++){
+            int start = queries[i][0];
+            int end = queries[i][1];
+            int[] temp = new int[end - start + 1 ];
+            for(int j=0;j<end-start+1;j++){
+                temp[j] = numbers[start-1+j];
+            }
+            Arrays.sort(temp);
+            answer[i] = temp[temp.length-1]-temp[0];
+        }
+        return answer;
+    }
+}
