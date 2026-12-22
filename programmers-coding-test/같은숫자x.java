@@ -17,3 +17,21 @@ public class Solution {
         return answer;
     }
 }
+//================== 비슷한 문제 추가풀이 ===============
+class Solution {
+    public String solution(String s) {
+        char prev = ' ';
+        List<Character> list = new ArrayList<>();
+        for (char ch : s.toCharArray()) {
+            if (ch != prev) {
+                list.add(ch);
+                prev = ch;
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        for (char ch : list) {
+            sb.append(ch);
+        }        
+        return sb.toString();
+    }
+}
